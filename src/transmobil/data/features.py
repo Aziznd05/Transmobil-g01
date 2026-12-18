@@ -7,7 +7,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     
     # Variables temporelles
     out["hour"] = ts.dt.hour + ts.dt.minute / 60
-    out["dow"] = ts.dt.dayofweek
+    out["dow"] = ts.dt.day_of_week
     out["is_weekend"] = (out["dow"] >= 5).astype(int)
     out["month"] = ts.dt.month
     out["is_peak_am"] = out["hour"].between(6.5, 9.5).astype(int)
@@ -25,7 +25,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     out["stops_per_km"] = out["n_stops"] / out["distance_km"].clip(lower=0.1)
     out["driver_x_vehicle"] = out["driver_experience_y"] * out["vehicle_age_y"]
 
-    # ⚠️ ANTI-FUITE : on supprime explicitement arrival_ts
+    #  ANTI-FUITE : on supprime explicitement arrival_ts
     out = out.drop(columns=["arrival_ts"], errors="ignore")
     return out
 
